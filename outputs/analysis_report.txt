@@ -1,0 +1,393 @@
+CLUSTER ANALYSIS — ANALYSIS REPORT
+==================================
+
+>>> BEGIN SECTION: CLEANING
+CLEANING AUDIT TRAIL
+--------------------------------------------------------------------------------
+                             step    rows  rows_removed  customers  invoices positive_gross_value
+          raw concatenated sheets 1067371             0       5942     53628        20,972,968.14
+        after exact deduplication 1033036         34335       5942     53628        20,476,634.02
+after dropping missing CustomerID  797885        235151       5942     44876        17,374,804.27
+    after removing UnitPrice <= 0  797815            70       5939     44870        17,374,804.27
+        after removing A invoices  797815             0       5939     44870        17,374,804.27
+
+SPECIAL STOCK CODES AFTER CORE FILTERS
+--------------------------------------------------------------------------------
+StockCodeText CodeClass  rows  customers  invoices  quantity_sum                 example_description
+         POST  excluded  1983        496      1981          4981                             POSTAGE
+           C2  excluded   254         45       254           243                            CARRIAGE
+            D  excluded   170         55       148         -2865                            Discount
+       ADJUST  excluded    61         53        61             3 Adjustment by john on 26/01/2010 16
+ BANK CHARGES  excluded    37         22        36            25                        Bank Charges
+         PADS  excluded    18         15        18            16          PADS TO MATCH ALL CUSHIONS
+         CRUK  excluded    16          1        16           -16                     CRUK Commission
+          DOT  excluded    16          1        16            16                      DOTCOM POSTAGE
+      TEST001  excluded    13          3        13            45             This is a test product.
+      ADJUST2  excluded     3          3         3             3 Adjustment by Peter on Jun 25 2010 
+      TEST002  excluded     1          1         1             1             This is a test product.
+            M    manual  1078        577       980          4078                              Manual
+
+PRODUCT CANCELLATION SUMMARY AFTER SAME-DAY ERROR REMOVAL
+--------------------------------------------------------------------------------
+                                    metric     value
+        same_day_full_cancel_pairs_removed   1210.00
+           same_day_purchase_value_removed 344784.97
+       remaining_product_cancellation_rows  16336.00
+                 remaining_cancelled_units 255340.00
+                             matched_units 242078.00
+                           unmatched_units  13262.00
+                 remaining_cancelled_value 363371.95
+unmatched_units_no_prior_observed_purchase  11663.00
+
+MANUAL CREDIT RECONCILIATION
+--------------------------------------------------------------------------------
+                                       metric      value
+                      all_manual_credit_value 337,478.86
+       manual_credit_value_purchase_customers 215,991.94
+    manual_credit_value_credit_only_customers 121,486.92
+                         matched_refund_value  88,714.27
+   unresolved_credit_value_purchase_customers 127,277.67
+unresolved_credit_value_credit_only_customers 121,486.92
+
+TOP UNMATCHED PRODUCT CANCELLATIONS
+--------------------------------------------------------------------------------
+CancellationInvoice  CustomerID StockCode    CancellationDate  cancelled_qty  matched_qty  unmatched_qty  cancelled_value  no_prior_observed_purchase
+            C550456     15749.0    47566B 2011-04-18 13:08:00         1300.0          0.0         1300.0          3315.00                        True
+            C508455     16077.0     79341 2010-05-14 16:38:00          312.0        288.0           24.0          1700.40                       False
+            C490133     17949.0     21314 2009-12-03 18:36:00          504.0        438.0           66.0           932.40                       False
+            C490133     17949.0     21314 2009-12-03 18:36:00          252.0          0.0          252.0           466.20                       False
+            C572410     16742.0     22699 2011-10-24 11:58:00          168.0          0.0          168.0           428.40                        True
+            C491023     15971.0     21112 2009-12-08 18:57:00          168.0          0.0          168.0           428.40                        True
+            C536812     16546.0     22588 2010-12-02 16:58:00          192.0         30.0          162.0           403.20                       False
+            C494907     17307.0     20772 2010-01-19 16:36:00          144.0          0.0          144.0           302.40                        True
+            C530664     16732.0     22656 2010-11-04 10:43:00            1.0          0.0            1.0           295.00                        True
+            C491023     15971.0     85174 2009-12-08 18:57:00           64.0          0.0           64.0           272.00                        True
+            C492211     15971.0     85174 2009-12-15 16:45:00           64.0         60.0            4.0           272.00                       False
+            C491027     15181.0     22125 2009-12-08 19:04:00           48.0          0.0           48.0           237.60                        True
+            C510200     12643.0    47599A 2010-05-28 07:40:00          150.0        146.0            4.0           228.00                       False
+            C510200     12643.0    47599B 2010-05-28 07:40:00          150.0        146.0            4.0           228.00                       False
+            C491593     17681.0     20879 2009-12-11 13:11:00           96.0          0.0           96.0           201.60                        True
+            C511813     17706.0    79323S 2010-06-10 15:51:00           29.0          0.0           29.0           195.75                        True
+            C508399     17511.0    79323P 2010-05-14 15:31:00           34.0         24.0           10.0           185.30                       False
+            C530186     14292.0     22752 2010-11-02 10:57:00           24.0         23.0            1.0           183.60                       False
+            C540307     15823.0     21537 2011-01-06 12:58:00           48.0          8.0           40.0           180.00                       False
+            C562188     12748.0    85099B 2011-08-03 12:16:00          100.0         53.0           47.0           179.00                       False
+<<< END SECTION: CLEANING
+
+>>> BEGIN SECTION: FEATURE ENGINEERING
+FEATURE TABLE VALIDATION
+--------------------------------------------------------------------------------
+                             metric      value
+                     customer_count       5823
+             duplicate_customer_ids          0
+                     missing_values          0
+customers_removed_net_monetary_le_0         26
+                  one_time_accounts       1598
+               one_time_account_pct  27.442899
+                  analysis_end_date 2011-12-09
+               manual_credit_policy        all
+
+VALIDATION ACCOUNTS
+--------------------------------------------------------------------------------
+ CustomerID  frequency  gross_monetary  product_return_value  manual_credit_value  matched_manual_refund_value  manual_credit_applied_to_monetary  net_monetary  return_rate
+    15098.0          3         39916.5                 297.0              38970.0                      38970.0                            38970.0         649.5     0.983729
+    16446.0          1             2.9                   0.0                  0.0                          0.0                                0.0           2.9     0.000000
+
+FEATURE DISTRIBUTIONS
+--------------------------------------------------------------------------------
+                    count         mean           std  min      25%     50%          75%          90%          95%           99%            max
+recency_days       5823.0   199.287309    208.278877  0.0   25.000   95.00   378.000000   529.800000   621.000000    725.780000     738.000000
+tenure_days        5823.0   473.859179    223.034011  0.0  312.000  529.00   666.500000   730.000000   735.000000    738.000000     738.000000
+frequency          5823.0     6.253478     12.704202  1.0    1.000    3.00     7.000000    13.000000    20.000000     45.780000     371.000000
+net_monetary       5823.0  2777.181156  13693.012001  2.9  331.620  840.05  2157.685000  5185.334000  8853.918000  26267.952400  571609.030000
+avg_order_value    5823.0   352.778468    445.267735  2.9  172.225  271.40   402.520000   610.992000   834.430000   1749.530400   11880.840000
+distinct_products  5823.0    82.417998    116.599645  1.0   19.000   45.00   104.000000   198.000000   281.900000    502.780000    2546.000000
+return_rate        5823.0     0.018826      0.060828  0.0    0.000    0.00     0.013056     0.045445     0.089089      0.273899       0.983729
+
+FEATURE SKEW
+--------------------------------------------------------------------------------
+                        skew
+recency_days        0.897505
+tenure_days        -0.617915
+frequency          11.974052
+net_monetary       26.902948
+avg_order_value    11.609427
+distinct_products   6.215651
+return_rate         7.571244
+
+SPEARMAN CORRELATION MATRIX
+--------------------------------------------------------------------------------
+                   recency_days  tenure_days  frequency  net_monetary  avg_order_value  distinct_products  return_rate
+recency_days           1.000000     0.151918  -0.558718     -0.511650        -0.170305          -0.464931    -0.205091
+tenure_days            0.151918     1.000000   0.500358      0.421412         0.087493           0.347528     0.258576
+frequency             -0.558718     0.500358   1.000000      0.856758         0.199864           0.721501     0.438751
+net_monetary          -0.511650     0.421412   0.856758      1.000000         0.645882           0.775111     0.417821
+avg_order_value       -0.170305     0.087493   0.199864      0.645882         1.000000           0.421758     0.172017
+distinct_products     -0.464931     0.347528   0.721501      0.775111         0.421758           1.000000     0.312345
+return_rate           -0.205091     0.258576   0.438751      0.417821         0.172017           0.312345     1.000000
+
+FEATURE OUTPUT
+--------------------------------------------------------------------------------
+outputs/customer_features.parquet
+Legacy customer_features.csv removed if present.
+Raw transaction cache: cache/raw_transactions.parquet
+Configured manual-credit policy: all
+<<< END SECTION: FEATURE ENGINEERING
+
+>>> BEGIN SECTION: FEATURE DIAGNOSTICS
+CLUSTERING FEATURES
+--------------------------------------------------------------------------------
+recency_days
+log1p(frequency)
+log1p(avg_order_value)
+tenure_days
+
+TRANSFORM / SCALE CHECK
+--------------------------------------------------------------------------------
+                     raw_or_transformed_skew   scaled_mean  scaled_std
+recency_days                        0.897505  2.074399e-17         1.0
+log_frequency                       1.001217 -2.684517e-16         1.0
+log_avg_order_value                -0.098542  8.785691e-17         1.0
+tenure_days                        -0.617915  5.369033e-17         1.0
+<<< END SECTION: FEATURE DIAGNOSTICS
+
+>>> BEGIN SECTION: CLUSTER DIAGNOSTICS
+K-MEANS DIAGNOSTICS, k = 2..10
+--------------------------------------------------------------------------------
+ k      inertia  silhouette  davies_bouldin  calinski_harabasz  seed_ari  bootstrap_ari
+ 2 16448.100994    0.283000        1.349045        2422.066997  0.999690       0.967644
+ 3 11071.061747    0.356991        1.015212        3212.243938  0.999333       0.981162
+ 4  9728.641654    0.319779        1.153266        2704.223848  0.988330       0.791465
+ 5  8501.731651    0.267188        1.263914        2530.366847  0.989896       0.893466
+ 6  7587.539453    0.248000        1.288073        2408.003099  0.988477       0.917054
+ 7  6965.910975    0.244666        1.262173        2271.842334  0.983192       0.881048
+ 8  6495.381207    0.246628        1.226942        2148.174952  0.863412       0.715946
+ 9  6041.994214    0.247014        1.159378        2074.887246  0.947108       0.729216
+10  5638.727100    0.249599        1.132515        2022.098312  0.938006       0.759808
+
+WARD HIERARCHICAL AGREEMENT AT DIAGNOSTIC CANDIDATE
+--------------------------------------------------------------------------------
+Candidate k: 3
+Adjusted Rand index, Ward vs k-means: 0.5593
+
+RFM QUINTILE-SCORE BASELINE CROSSTAB
+--------------------------------------------------------------------------------
+rfm_score        3    4    5    6    7    8    9    10   11   12   13   14   15
+segment                                                                        
+Active core       0    0    0    0    9   41  127  219  314  311  351  359  457
+Lapsed          314  399  298  240  224  187  116   56    4    0    0    0    0
+Newer accounts    0   84  189  235  239  237  251  193  156  105   71   30    7
+
+DIAGNOSTIC RECOMMENDATION
+--------------------------------------------------------------------------------
+Selected k = 3. Silhouette alone favors k = 3; bootstrap stability is highest at k = 3. The selected value balances internal separation, stability, and business interpretability.
+
+FIGURES
+--------------------------------------------------------------------------------
+outputs/figures/cluster_diagnostics_elbow_silhouette.png
+outputs/figures/cluster_diagnostics_stability.png
+<<< END SECTION: CLUSTER DIAGNOSTICS
+
+>>> BEGIN SECTION: FINAL CLUSTERING
+PRIMARY SOLUTION: THREE LIFECYCLE STAGES
+--------------------------------------------------------------------------------
+                customers
+segment_k3               
+Active core          2188
+Lapsed               1838
+Newer accounts       1797
+
+BUSINESS VIEW: FIVE ACTION SEGMENTS
+--------------------------------------------------------------------------------
+                 customers
+segment_k5                
+Key accounts          1048
+Steady regulars       1489
+Newer accounts        1390
+Lapsed high-AOV       1010
+Lapsed low-AOV         886
+
+THREE STAGES → FIVE ACTIONS
+--------------------------------------------------------------------------------
+segment_k5      Key accounts  Steady regulars  Newer accounts  Lapsed high-AOV  Lapsed low-AOV
+segment_k3                                                                                    
+Active core             1048             1097               0               37               6
+Lapsed                     0               97               0              938             803
+Newer accounts             0              295            1390               35              77
+
+CLUSTERED FEATURE TABLE
+--------------------------------------------------------------------------------
+outputs/customer_features.parquet
+<<< END SECTION: FINAL CLUSTERING
+
+>>> BEGIN SECTION: CLUSTER PROFILES
+THREE LIFECYCLE STAGES — k=3
+--------------------------------------------------------------------------------
+                customers customer_pct   net_revenue net_revenue_pct one_time_pct uk_pct  recency_days_mean  tenure_days_mean  frequency_mean  net_monetary_mean  avg_order_value_mean  distinct_products_mean  return_rate_mean  recency_days_median  tenure_days_median  frequency_median  net_monetary_median  avg_order_value_median  distinct_products_median  return_rate_median
+segment_k3                                                                                                                                                                                                                                                                                                                                                                            
+Active core          2188        37.58 13,717,041.09           84.82         0.00  91.54          66.204296        627.925503       12.925503        6269.214392            414.665996              153.199269          0.021045                 35.0               655.0               8.0             2785.175                  317.12                     113.0            0.006387
+Lapsed               1838        31.56  1,110,422.35            6.87        49.51  92.82         468.437432        561.117519        2.064200         604.147089            303.959723               34.594124          0.020380                435.5               574.5               2.0              364.535                  221.32                      24.0            0.000000
+Newer accounts       1797        30.86  1,344,062.43            8.31        38.29  89.26          86.036171        197.021146        2.414580         747.947930            327.357735               45.150807          0.014537                 52.0               182.0               2.0              508.510                  251.12                      30.0            0.000000
+
+FIVE BUSINESS-ACTION SEGMENTS — k=5
+--------------------------------------------------------------------------------
+                 customers customer_pct   net_revenue net_revenue_pct one_time_pct uk_pct  recency_days_mean  tenure_days_mean  frequency_mean  net_monetary_mean  avg_order_value_mean  distinct_products_mean  return_rate_mean  recency_days_median  tenure_days_median  frequency_median  net_monetary_median  avg_order_value_median  distinct_products_median  return_rate_median
+segment_k5                                                                                                                                                                                                                                                                                                                                                                             
+Key accounts          1048        18.00 11,771,378.88           72.79         0.00  90.46          44.527672        665.937023       20.523855       11232.231756            509.471269              218.955153          0.020242                 21.0               700.0              14.0              5548.70                 387.670                     175.0            0.009201
+Steady regulars       1489        25.57  2,128,591.31           13.16         0.00  93.35          90.073875        556.546004        5.357958        1429.544197            285.527884               83.670920          0.020261                 60.0               572.0               5.0              1252.80                 248.010                      65.0            0.000000
+Newer accounts        1390        23.87  1,032,474.27            6.38        43.88  88.49          75.835252        142.898561        2.276259         742.787245            334.920374               44.115108          0.012460                 46.0               123.0               2.0               471.08                 262.460                      29.0            0.000000
+Lapsed high-AOV       1010        17.35  1,023,950.06            6.33        49.31  88.71         467.455446        560.846535        2.041584        1013.811941            513.434218               45.081188          0.018604                432.0               582.0               2.0               609.97                 346.685                      32.5            0.000000
+Lapsed low-AOV         886        15.22    215,131.35            1.33        55.30  95.82         453.864560        527.764108        1.919865         242.811907            125.332088               21.463883          0.024984                432.0               541.0               1.0               167.52                 129.380                      13.0            0.000000
+
+THREE STAGES → FIVE ACTIONS
+--------------------------------------------------------------------------------
+segment_k5      Key accounts  Steady regulars  Newer accounts  Lapsed high-AOV  Lapsed low-AOV
+segment_k3                                                                                    
+Active core             1048             1097               0               37               6
+Lapsed                     0               97               0              938             803
+Newer accounts             0              295            1390               35              77
+
+RFM CROSSTAB — THREE STAGES
+--------------------------------------------------------------------------------
+rfm_score        3    4    5    6    7    8    9    10   11   12   13   14   15
+segment_k3                                                                     
+Active core       0    0    0    0    9   41  127  219  314  311  351  359  457
+Lapsed          314  399  298  240  224  187  116   56    4    0    0    0    0
+Newer accounts    0   84  189  235  239  237  251  193  156  105   71   30    7
+
+RFM CROSSTAB — FIVE ACTION SEGMENTS
+--------------------------------------------------------------------------------
+rfm_score         3    4    5    6    7    8    9    10   11   12   13   14   15
+segment_k5                                                                      
+Newer accounts     0   50  159  206  200  180  176  133  112   83   61   24    6
+Lapsed high-AOV   70  196  192  143  144  115   89   45   16    0    0    0    0
+Lapsed low-AOV   244  237  136  110   86   40   27    6    0    0    0    0    0
+Key accounts       0    0    0    0    0    0    0    0   23   80  208  295  442
+Steady regulars    0    0    0   16   42  130  202  284  323  253  153   70   16
+
+PROFILE FIGURE
+--------------------------------------------------------------------------------
+outputs/figures/cluster_profile_heatmap_k5.png
+<<< END SECTION: CLUSTER PROFILES
+
+>>> BEGIN SECTION: MANUAL-CREDIT POLICY COMPARISON
+MANUAL-CREDIT POLICY COMPARISON
+--------------------------------------------------------------------------------
+This section compares both treatments without changing the configured production policy.
+
+SUMMARY
+--------------------------------------------------------------------------------
+                                 metric        value
+                      configured_policy          all
+          customers_positive_all_manual         5823
+        customers_positive_matched_only         5831
+customers_removed_only_under_all_manual            8
+       customers_with_policy_difference          165
+         customers_difference_gt_10_pct           47
+        positive_net_revenue_all_manual  16171525.87
+      positive_net_revenue_matched_only  16274667.12
+
+FOCUS ACCOUNTS
+--------------------------------------------------------------------------------
+ CustomerID  gross_monetary  product_return_value  manual_credit_value  matched_manual_refund_value  net_all_manual  net_matched_only  policy_difference
+    12346.0          169.36                  0.00               315.60                       142.31         -146.24             27.05             173.29
+    12536.0         4279.71                128.45              8366.56                         0.00        -4215.30           4151.26            8366.56
+    14063.0         9471.50                  0.00             26477.40                         0.00       -17005.90           9471.50           26477.40
+    15098.0        39916.50                297.00             38970.00                     38970.00          649.50            649.50               0.00
+    15413.0         6798.72                  0.00              9330.10                         0.00        -2531.38           6798.72            9330.10
+    16252.0          295.09                295.09                 0.00                         0.00            0.00              0.00               0.00
+    16446.0            2.90                  0.00                 0.00                         0.00            2.90              2.90               0.00
+
+Configured production policy: all. Sensitivity is tested separately below.
+<<< END SECTION: MANUAL-CREDIT POLICY COMPARISON
+
+>>> BEGIN SECTION: POLICY CLUSTER SENSITIVITY
+MANUAL-CREDIT POLICY → k=3 SENSITIVITY
+--------------------------------------------------------------------------------
+                               metric       value
+                 customers_all_policy 5823.000000
+        customers_matched_only_policy 5831.000000
+         customers_removed_all_policy   26.000000
+customers_removed_matched_only_policy   18.000000
+             customers_common_to_both 5823.000000
+                customers_only_in_all    0.000000
+       customers_only_in_matched_only    8.000000
+                  adjusted_rand_index    0.996357
+     aligned_assignment_agreement_pct   99.879800
+    common_customers_changing_cluster    7.000000
+
+BEST LABEL ALIGNMENT
+--------------------------------------------------------------------------------
+ matched_only_cluster  aligned_all_cluster aligned_segment
+                    0                    0     Active core
+                    1                    2  Newer accounts
+                    2                    1          Lapsed
+
+CLUSTER SIZE COMPARISON
+--------------------------------------------------------------------------------
+             customers_all  customers_matched_only  difference
+cluster_all                                                   
+0                     2188                    2188           0
+1                     1838                    1844           6
+2                     1797                    1799           2
+
+COMMON-CUSTOMER MIGRATION MATRIX
+--------------------------------------------------------------------------------
+cluster_matched_aligned     0     1     2
+cluster_all                              
+0                        2185     0     3
+1                           1  1837     0
+2                           2     1  1794
+
+MEDIAN PROFILE COMPARISON
+--------------------------------------------------------------------------------
+             customers_all  recency_days_all  tenure_days_all  frequency_all  net_monetary_all  avg_order_value_all  customers_matched_only  recency_days_matched_only  tenure_days_matched_only  frequency_matched_only  net_monetary_matched_only  avg_order_value_matched_only
+cluster_all                                                                                                                                                                                                                                                                      
+0                     2188              35.0            655.0            8.0          2785.175               317.12                    2188                       35.0                     655.5                     8.0                    2786.62                       318.625
+1                     1838             435.5            574.5            2.0           364.535               221.32                    1844                      435.5                     575.0                     2.0                     363.92                       221.320
+2                     1797              52.0            182.0            2.0           508.510               251.12                    1799                       52.0                     182.0                     2.0                     511.32                       253.000
+
+POLICY-SPECIFIC CUSTOMER IDS
+--------------------------------------------------------------------------------
+All-policy only: none
+Matched-only only: 12346.0, 12503.0, 12536.0, 14063.0, 15413.0, 15940.0, 16454.0, 18072.0
+
+CHANGED COMMON-CUSTOMER ASSIGNMENTS
+--------------------------------------------------------------------------------
+ CustomerID  cluster_all  cluster_matched_aligned  net_monetary_all  net_monetary_matched  monetary_difference
+    12592.0            2                        0            293.60               1062.62               769.02
+    12770.0            0                        2           2975.95               2981.45                 5.50
+    12454.0            0                        2           4733.52               4733.52                 0.00
+    12953.0            0                        2            828.81                828.81                 0.00
+    14760.0            2                        1             53.80                 53.80                 0.00
+    15633.0            1                        0           4156.91               4156.91                 0.00
+    17800.0            2                        0           1186.21               1186.21                 0.00
+
+OUTPUT
+--------------------------------------------------------------------------------
+outputs/manual_credit_cluster_sensitivity.json
+<<< END SECTION: POLICY CLUSTER SENSITIVITY
+
+>>> BEGIN SECTION: VISUALIZATIONS
+FINAL PAGE FIGURES
+--------------------------------------------------------------------------------
+outputs/figures/cluster_lifecycle_scatter_k3.png
+outputs/figures/cluster_customer_revenue_share_k3.png
+outputs/figures/cluster_profile_heatmap_k5.png
+outputs/figures/cluster_k3_to_k5_flow.png
+outputs/figures/cluster_diagnostics_elbow_silhouette.png
+outputs/figures/cluster_diagnostics_stability.png
+Deleted stale figure: outputs/figures/cluster_profile_heatmap_k3.png (if present).
+<<< END SECTION: VISUALIZATIONS
+
+>>> BEGIN SECTION: EXPORTS
+FINAL PAGE EXPORTS
+--------------------------------------------------------------------------------
+outputs/cluster_summary_k3.json
+outputs/cluster_summary_k5.json
+outputs/cluster_k3_to_k5.json
+outputs/analysis_metadata.json
+outputs/page_numbers.json
+Manual-credit policy used: all
+page_numbers.json is the authoritative numerical source for the write-up.
+<<< END SECTION: EXPORTS

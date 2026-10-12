@@ -1,0 +1,9 @@
+{
+  "manual_credit_policy":"all",
+  "analysis_end_date":"2011-12-09",
+  "customer_count":5823,
+  "primary_view":"Three lifecycle stages",
+  "business_view":"Five action segments",
+  "raw_cache_file":"cache\/raw_transactions.parquet",
+  "feature_file":"outputs\/customer_features.parquet"
+}

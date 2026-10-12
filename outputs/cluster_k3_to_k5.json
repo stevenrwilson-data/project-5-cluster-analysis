@@ -1,0 +1,26 @@
+[
+  {
+    "segment_k3":"Active core",
+    "Key accounts":1048,
+    "Steady regulars":1097,
+    "Newer accounts":0,
+    "Lapsed high-AOV":37,
+    "Lapsed low-AOV":6
+  },
+  {
+    "segment_k3":"Lapsed",
+    "Key accounts":0,
+    "Steady regulars":97,
+    "Newer accounts":0,
+    "Lapsed high-AOV":938,
+    "Lapsed low-AOV":803
+  },
+  {
+    "segment_k3":"Newer accounts",
+    "Key accounts":0,
+    "Steady regulars":295,
+    "Newer accounts":1390,
+    "Lapsed high-AOV":35,
+    "Lapsed low-AOV":77
+  }
+]
