@@ -15,6 +15,25 @@ from sklearn.metrics import (
 )
 from sklearn.preprocessing import StandardScaler
 
+# ---------------------------------------------------------------------------
+# PORTFOLIO CHART THEME — SINGLE SOURCE OF TRUTH
+# Edit srw-charts.mplstyle (next to this script) to change global chart styling.
+# ---------------------------------------------------------------------------
+SRW_THEME_FILE = Path(__file__).resolve().parent / "srw-charts.mplstyle"
+if not SRW_THEME_FILE.is_file():
+    raise FileNotFoundError(f"Portfolio chart theme not found: {SRW_THEME_FILE}")
+plt.style.use(str(SRW_THEME_FILE))
+SRW_FIELD = "#041f2c"
+SRW_PANEL = "#062836"
+SRW_SAND = "#e0d68a"
+SRW_SALMON = "#f7a399"
+SRW_TICK = "#e8c9bf"
+SRW_FRAME = "#3d5560"
+SRW_PALETTE = ["#e0d68a", "#f7a399", "#7cc6b4", "#c4a64a", "#b86c6c", "#6fa8c9"]
+SRW_FONT = "Montserrat"
+SRW_DPI = 200
+
+
 
 # ============================================================
 # TABLE OF CONTENTS
@@ -123,22 +142,20 @@ K5_SEGMENT_NAMES = {
     4: "Steady regulars",
 }
 
-# Site palette.
-SITE_BG = "#041F2C"
-SITE_TEXT = "#F7A399"
-SITE_HEADING = "#E0D68A"
-SITE_ACCENT = "#2C5E4F"
-SITE_GRID = "#244453"
-
-# Consistent segment colors across every figure.
+# Portfolio-compatible semantic colors; maintained centrally.
+SITE_BG = SRW_FIELD
+SITE_TEXT = SRW_SALMON
+SITE_HEADING = SRW_SAND
+SITE_ACCENT = SRW_FRAME
+SITE_GRID = SRW_FRAME
 SEGMENT_COLORS = {
-    "Active core": "#E6D36A",
-    "Key accounts": "#F0E29A",
-    "Steady regulars": "#C9A63A",
-    "Newer accounts": "#5FC6B2",
-    "Lapsed": "#F18C7E",
-    "Lapsed high-AOV": "#F7A399",
-    "Lapsed low-AOV": "#C96A6A",
+    "Active core": SRW_PALETTE[0],
+    "Key accounts": SRW_PALETTE[0],
+    "Steady regulars": SRW_PALETTE[3],
+    "Newer accounts": SRW_PALETTE[2],
+    "Lapsed": SRW_PALETTE[1],
+    "Lapsed high-AOV": SRW_PALETTE[1],
+    "Lapsed low-AOV": SRW_PALETTE[4],
 }
 
 K3_SEGMENT_ORDER = [
@@ -549,42 +566,8 @@ def load_project_data():
 
 
 def configure_plot_style():
-    """Apply the project-site visual language to matplotlib output."""
-
-    try:
-        font_manager.findfont(
-            "Montserrat",
-            fallback_to_default=False,
-        )
-        font_family = "Montserrat"
-    except ValueError:
-        font_family = "sans-serif"
-
-    plt.rcParams.update(
-        {
-            "font.family": font_family,
-            "font.size": FIGURE_FONT_SIZE,
-            "axes.titlesize": FIGURE_TITLE_SIZE,
-            "axes.labelsize": FIGURE_LABEL_SIZE,
-            "xtick.labelsize": FIGURE_TICK_SIZE,
-            "ytick.labelsize": FIGURE_TICK_SIZE,
-            "legend.fontsize": FIGURE_LEGEND_SIZE,
-            "figure.facecolor": SITE_BG,
-            "axes.facecolor": SITE_BG,
-            "savefig.facecolor": SITE_BG,
-            "axes.edgecolor": SITE_ACCENT,
-            "axes.labelcolor": SITE_TEXT,
-            "axes.titlecolor": SITE_HEADING,
-            "xtick.color": SITE_TEXT,
-            "ytick.color": SITE_TEXT,
-            "text.color": SITE_TEXT,
-            "grid.color": SITE_GRID,
-            "grid.alpha": 0.35,
-            "legend.facecolor": SITE_BG,
-            "legend.edgecolor": SITE_ACCENT,
-            "legend.labelcolor": SITE_TEXT,
-        }
-    )
+    """Load the shared portfolio style without overriding its defaults."""
+    plt.style.use(str(SRW_THEME_FILE))
 
 
 def style_axis(axis, grid_axis="y"):
@@ -3158,9 +3141,9 @@ def save_profile_heatmap_k5(features):
     cmap = LinearSegmentedColormap.from_list(
         "site_diverging",
         [
-            "#B86464",
+            SRW_PALETTE[4],
             SITE_BG,
-            "#D6C16C",
+            SRW_PALETTE[3],
         ],
     )
 

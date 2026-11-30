@@ -1,0 +1,9 @@
+source,condition,rows
+Year 2009-2010,c_invoice_and_negative_quantity,10205
+Year 2009-2010,c_invoice_and_positive_quantity,1
+Year 2009-2010,non_c_invoice_and_negative_quantity,2121
+Year 2009-2010,non_c_invoice_and_positive_quantity,513134
+Year 2010-2011,c_invoice_and_negative_quantity,9288
+Year 2010-2011,c_invoice_and_positive_quantity,0
+Year 2010-2011,non_c_invoice_and_negative_quantity,1336
+Year 2010-2011,non_c_invoice_and_positive_quantity,531286

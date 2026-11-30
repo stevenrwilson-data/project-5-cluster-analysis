@@ -1,0 +1,76 @@
+## ===========================================================================
+## Steven R Wilson data portfolio: shared Matplotlib chart style
+## Matches the site: navy field, sand titles, salmon text, site palette.
+##
+## Use in every Python chart script:
+##     import matplotlib.pyplot as plt
+##     plt.style.use("path/to/srw-charts.mplstyle")
+##
+## Requires the Montserrat font installed on the machine that draws the chart.
+## ===========================================================================
+
+## Background
+figure.facecolor:   041f2c
+axes.facecolor:     062836
+savefig.facecolor:  041f2c
+savefig.edgecolor:  041f2c
+savefig.dpi:        200
+savefig.bbox:       tight
+
+## Font
+font.family:        Montserrat
+font.size:          11
+text.color:         f7a399
+
+## Titles: sand, semibold
+axes.titlesize:     14
+axes.titleweight:   semibold
+axes.titlecolor:    e0d68a
+axes.titlepad:      12
+figure.titlesize:   16
+figure.titleweight: semibold
+
+## Axis labels
+axes.labelsize:     11
+axes.labelcolor:    f7a399
+axes.labelpad:      8
+
+## Frame: no top/right spines, faint left/bottom
+axes.edgecolor:     3d5560
+axes.linewidth:     0.8
+axes.spines.top:    False
+axes.spines.right:  False
+
+## Ticks: readable, not dim
+xtick.color:        3d5560
+ytick.color:        3d5560
+xtick.labelcolor:   e8c9bf
+ytick.labelcolor:   e8c9bf
+xtick.labelsize:    10
+ytick.labelsize:    10
+
+## Gridlines: y only, faint
+axes.grid:          True
+axes.grid.axis:     y
+grid.color:         f7a399
+grid.alpha:         0.12
+grid.linewidth:     0.8
+axes.axisbelow:     True
+
+## Series colors (site palette, in order)
+axes.prop_cycle:    cycler('color', ['e0d68a', 'f7a399', '7cc6b4', 'c4a64a', 'b86c6c', '6fa8c9'])
+
+## Continuous color (heatmaps)
+image.cmap:         viridis
+
+## Lines and markers
+lines.linewidth:    2
+lines.markersize:   6
+scatter.edgecolors: none
+
+## Legend
+legend.frameon:     True
+legend.facecolor:   062836
+legend.edgecolor:   3d5560
+legend.labelcolor:  f7a399
+legend.fontsize:    10

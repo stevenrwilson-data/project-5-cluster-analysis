@@ -1,0 +1,13 @@
+source,metric,value
+Year 2009-2010,rows,525461
+Year 2009-2010,distinct_invoices,28816
+Year 2009-2010,distinct_customers,4383
+Year 2009-2010,distinct_products,4632
+Year 2009-2010,distinct_countries,40
+Year 2009-2010,rows_with_customer_id,417534
+Year 2010-2011,rows,541910
+Year 2010-2011,distinct_invoices,25900
+Year 2010-2011,distinct_customers,4372
+Year 2010-2011,distinct_products,4070
+Year 2010-2011,distinct_countries,38
+Year 2010-2011,rows_with_customer_id,406830

@@ -1,0 +1,2 @@
+InvoiceNo,StockCode,Description,Quantity,InvoiceDate,UnitPrice,CustomerID,Country,source_status
+581587,POST,POSTAGE,1,2011-12-09 12:50:00,18.0,12680.0,France,only_or_extra_in_file_2

@@ -1,0 +1,11 @@
+source,metric,value
+Year 2009-2010,first_timestamp,2009-12-01 07:45:00
+Year 2009-2010,last_timestamp,2010-12-09 20:01:00
+Year 2009-2010,distinct_calendar_days,307
+Year 2009-2010,distinct_months,13
+Year 2009-2010,missing_invoice_dates,0
+Year 2010-2011,first_timestamp,2010-12-01 08:26:00
+Year 2010-2011,last_timestamp,2011-12-09 12:50:00
+Year 2010-2011,distinct_calendar_days,305
+Year 2010-2011,distinct_months,13
+Year 2010-2011,missing_invoice_dates,0

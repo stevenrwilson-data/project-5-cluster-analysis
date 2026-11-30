@@ -1,0 +1,8 @@
+metric,value
+rows_file_1,541909
+rows_file_2_overlap_sheet,541910
+unique_row_hashes_file_1,536641
+unique_row_hashes_file_2,536642
+mismatched_row_hashes,1
+rows_only_or_extra_in_file_1,0
+rows_only_or_extra_in_file_2,1

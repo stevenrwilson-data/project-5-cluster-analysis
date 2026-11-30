@@ -1,0 +1,9 @@
+source,metric,before,after_exact_duplicate_removal,difference
+Year 2009-2010,rows,525461,518596,-6865
+Year 2009-2010,distinct_invoices,28816,28816,0
+Year 2009-2010,distinct_customers,4383,4383,0
+Year 2009-2010,quantity_sum,5432041,5413184,-18857
+Year 2010-2011,rows,541910,536642,-5268
+Year 2010-2011,distinct_invoices,25900,25900,0
+Year 2010-2011,distinct_customers,4372,4372,0
+Year 2010-2011,quantity_sum,5176451,5162503,-13948

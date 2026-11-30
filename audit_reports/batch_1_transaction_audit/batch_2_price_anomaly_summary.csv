@@ -1,0 +1,5 @@
+source,price_condition,rows,distinct_invoices,distinct_customers,distinct_stock_codes,missing_customer_ids
+Year 2009-2010,negative,3,3,0,1,3
+Year 2009-2010,zero,3687,3346,24,2195,3656
+Year 2010-2011,negative,2,2,0,1,2
+Year 2010-2011,zero,2515,2155,31,1419,2475

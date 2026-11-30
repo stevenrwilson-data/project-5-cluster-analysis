@@ -1,0 +1,38 @@
+Country,customers,invoices,rows
+United Kingdom,4035,21481,379423
+Germany,68,513,8129
+France,47,292,5710
+Spain,25,85,1278
+Netherlands,23,150,2769
+Portugal,18,56,1024
+Belgium,17,65,1054
+Sweden,16,82,883
+Australia,15,50,654
+Switzerland,14,50,1187
+Channel Islands,12,47,906
+Italy,11,39,731
+Austria,10,32,537
+Denmark,9,33,428
+Finland,8,20,354
+Cyprus,7,25,554
+Japan,6,30,224
+USA,6,18,244
+EIRE,5,418,8710
+Norway,5,15,369
+Unspecified,5,11,280
+Greece,4,15,517
+United Arab Emirates,4,11,318
+Poland,2,15,194
+Korea,2,3,63
+Bahrain,2,2,42
+Israel,2,2,74
+Lithuania,1,6,154
+Malta,1,6,172
+Singapore,1,4,117
+Canada,1,2,77
+Iceland,1,2,71
+Nigeria,1,2,30
+Thailand,1,2,76
+Brazil,1,1,62
+RSA,1,1,65
+West Indies,1,1,54
